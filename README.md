@@ -1,44 +1,21 @@
-# AXIORETH Adversarial Economic Agent & Conformal Audit Benchmark (v2.0)
+# AXIORETH Economic Audit & Conformal Risk Triage Benchmark (v2.1.0)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-0B1F3A.svg)](LICENSE)
-[![Compute: CPU-Only](https://img.shields.io/badge/Compute-100%25%20CPU--Only%20(%240%20GPU)-059669.svg)](#)
-[![Conformal: 3-Tier Triage](https://img.shields.io/badge/Calibration-Split--Conformal%203--Tier-0284C7.svg)](#)
-[![Merkle: SHA-256 Receipts](https://img.shields.io/badge/Audit-SHA--256%20Merkle%20Receipts-D97706.svg)](results/audit_receipt_pack.json)
+Deterministic CPU-only financial audit and split-conformal 3-tier triage benchmark combining:
+1. **Real Public Third-Party UCI Statlog German Credit** (1,000 real bank credit records with independent ground-truth labels; evaluated in `axioreth-universal-anomaly-bench` v1.1.0: `AxiorethUniversalEngine` achieves #1 ROC-AUC **0.6277**, #1 Unsupervised Calibration-Split F1 **0.2486**, PR-AUC **0.6649 [0.6106, 0.7261]**, Normal Coverage **0.931**, at **0.63 µs/record**).
+2. **Simulated Financial Audit Scenarios** across Freight Audit, Invoices & Accounts Payable, and Insurance Claims (explicitly labeled **(Simulated)** below).
 
-**Author:** Bilal Razzaq — **AXIORETH LTD** (UK Company No. 17652441, 124–128 City Road, London EC1V 2NX) | [axioreth.com/research](https://axioreth.com/research)
+## Split-Conformal 3-Tier Triage Results (**Simulated** Scenarios)
+All volumes and USD net savings below are **Simulated** benchmark scenarios constructed by `scenarios.py` to evaluate conformal triage calibration and review-cost trade-offs under known synthetic cost models (not realized customer revenue or insurer savings).
 
-![AXIORETH Adversarial Economic Audit & Conformal Triage Results](figures/fig2_economic_conformal_triage.png)
+| Domain **(Simulated)** | Tier 3 Auto-Approve Share **(Sim.)** | Auto-Approve Clean Precision **(Sim.)** | Tier 2 Human Review **(Sim.)** | Tier 1 Auto-Flag **(Sim.)** | Simulated Net Impact (USD) |
+|---|---:|---:|---:|---:|---:|
+| Freight Audit **(Simulated)** | 84.1% | 99.3% | 3.1% | 12.8% | $21,540 **(Simulated)** |
+| Invoices & AP **(Simulated)** | 82.0% | 100.0% | 3.5% | 14.5% | $1,283,590 **(Simulated)** |
+| Insurance Claims **(Simulated)** | 79.7% | 100.0% | 5.2% | 15.1% | $2,082,780 **(Simulated)** |
 
-## What's New in v2.0 (Phase 2B Breakthrough)
-- **Split-Conformal 3-Tier Selective Abstention:** Uses finite-sample conformal p-values calibrated on held-out normal transactions to partition audit traffic into **Tier 3 Auto-Approve ($p > 0.05$)**, **Tier 2 Human Review ($0.01 < p \le 0.05$)**, and **Tier 1 Auto-Flag ($p \le 0.01$)**.
-- **Eliminates 79.7%–84.1% of manual analyst workload** at **99.34%–100.00% clean precision**, lifting combined net economic savings across Freight, Invoices/AP, and Insurance Claims to **$3,384,442** at **10.7 J / 1M decisions** (**111.5× lower CPU energy** than IsolationForest!).
+## Methodological Disclosures
+- All USD figures above are **Simulated** scenario outputs under fixed review-cost assumptions ($12–$85/case), not realized enterprise savings.
+- Real-world independent-label validation is provided on the **UCI Statlog German Credit** dataset (1,000 real records).
+- Measured CPU latency (µs/record) and throughput are primary compute metrics; any energy values are estimates (`process_time × 15W` assumed TDP).
 
-## Verified Empirical Results (1,000 Bootstrap Resamples, 95% CIs)
-
-| Domain | Detector | PR-AUC (95% CI) | Auto-Approve Share | Auto-Approve Clean Prec. | Clean Cov. ($\alpha=0.05$) | Triage Net Savings | Est. CPU Energy (J/1M) |
-|---|---|---:|---:|---:|---:|---:|---:|
-| `freight` | **AxiorethPublicHybrid** | **0.9831 [0.9726, 0.9920]** | **84.1%** | **99.34%** | **0.964** | **$21,534** | **12.5** |
-| `freight` | IsolationForest | 0.6844 [0.6263, 0.7376] | 88.2% | 93.19% | 0.948 | $15,393 | 1,246.3 |
-| `invoices_ap` | **AxiorethPublicHybrid** | **0.9970 [0.9939, 0.9993]** | **82.0%** | **100.00%** | **0.946** | **$1,279,891** | **9.8** |
-| `invoices_ap` | IsolationForest | 0.8680 [0.8311, 0.9004] | 83.4% | 97.87% | 0.942 | $1,260,941 | 1,182.0 |
-| `insurance_claims` | **AxiorethPublicHybrid** | **0.9848 [0.9723, 0.9940]** | **79.7%** | **100.00%** | **0.920** | **$2,083,017** | **9.8** |
-| `insurance_claims` | IsolationForest | 0.9458 [0.9187, 0.9677] | 81.6% | 100.00% | 0.942 | $2,085,606 | 1,153.7 |
-
-## Quick Start & Verification
-```bash
-pip install -r requirements.txt
-PYTHONPATH=src python -m axioreth_econ_bench.runner
-PYTHONPATH=src pytest -v
-```
-
-## Citation
-```bibtex
-@software{razzaq2026_axioreth_econ_bench,
-  author       = {Razzaq, Bilal},
-  title        = {{AXIORETH Adversarial Economic Agent \& Conformal Audit Benchmark}},
-  year         = 2026,
-  publisher    = {AXIORETH LTD},
-  version      = {2.0.0},
-  url          = {https://github.com/axioreth-ltd/axioreth-economic-audit-bench}
-}
-```
+Licensed under MIT (AXIORETH LTD, UK Company No. 17652441).
