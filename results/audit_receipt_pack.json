@@ -2,9 +2,10 @@
   "schema": "axioreth.audit.receipt.pack.v1",
   "issuer": "AXIORETH LTD (UK Co. No. 17652441)",
   "metadata": {
-    "benchmark": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark v1.0.0",
+    "benchmark": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark v2.0.0",
     "python": "3.12.16",
     "bootstrap_resamples": 1000,
+    "conformal_triage": "Split Conformal 3-Tier Selective Abstention (alpha_strict=0.01 Auto-Flag, alpha_review=0.05 Human-Review, >0.05 Auto-Approve)",
     "review_cost_assumptions_usd": {
       "freight": 18.0,
       "invoices_ap": 35.0,
@@ -13,82 +14,82 @@
     "energy_model": "CPU process_time() * 15.0W single-core TDP proxy (CPU-only, $0 GPU)"
   },
   "finding_count": 45,
-  "merkle_root": "c4d3a439f418647be0fb251039a5ba1cd657180e404b2a381684bbdcf4b8d6ec",
+  "merkle_root": "09af34d2680048bb3488887d413c4b5be22517899e103083b9797c61d097cb73",
   "leaves": [
     {
       "index": 0,
       "finding_id": "freight-finding-0",
-      "sha256": "37173338bf09858c0d196d59081548cda0e91f5f07316f4344e912ec439f0fbf"
+      "sha256": "a88429698c2868a47ff1e8a23cbfd46bb239d85fcd6b2a0674a82b782fa4ed93"
     },
     {
       "index": 1,
       "finding_id": "freight-finding-1",
-      "sha256": "b67464c29441f2bf94542b705fc7da32ffad8904d6032c30831c782e9024e35a"
+      "sha256": "19488ac6c4bccca02fcb9a9c40d3cd6664414f9bf336f891f3cc493b2b5b2fab"
     },
     {
       "index": 2,
       "finding_id": "freight-finding-2",
-      "sha256": "6f30df4839d245e9c4e1e5ec37b4be9cd1854c71fcfa358b87b3bfd65248a863"
+      "sha256": "4e6ea22765113dac0a7c88ccd032247dd7950c2f188c499d562629e41c70247f"
     },
     {
       "index": 3,
       "finding_id": "freight-finding-3",
-      "sha256": "f885e4d90078e24218b259b68614e64bf1691eb74795a975a2388e9b5143f08f"
+      "sha256": "506fd1fdbb65a330b03d43b6a7ccb3ec9799f02b4c35810bdc1c7b1f9f053099"
     },
     {
       "index": 4,
       "finding_id": "freight-finding-4",
-      "sha256": "ff7bb46e8c17f3db1b4f2910c9f91fb14a502297ba03eeac7e441d5f1628fcb4"
+      "sha256": "31633481028fc6020767ec7de7dfdebe86ecb806c08b10db13ce2ea8bb3047c2"
     },
     {
       "index": 5,
       "finding_id": "freight-finding-5",
-      "sha256": "a60b993182d49849896c8dfc274ced372886481430b2e3592194478361b85ec6"
+      "sha256": "f2c3a5c99f3f5c1146a384f083a79e289bd8536604564c71ba633961da4aa03c"
     },
     {
       "index": 6,
       "finding_id": "freight-finding-6",
-      "sha256": "506123415cc6f943fcf1e1c565781e0fc9efe0fb7308be9abae064876b5a3c54"
+      "sha256": "23d4762220e4428b84f15db83228dbd377b05ca2405c64fa2392f511a01d5d3a"
     },
     {
       "index": 7,
       "finding_id": "freight-finding-7",
-      "sha256": "daef4d2e307a43fdbd59cc27abd98d18efbd8b38ca3981d2300424ef08a8855e"
+      "sha256": "46df9599c8f7503dde6d5185407b0ee66c7f4652d5f61fbba0b54cd28165c1f1"
     },
     {
       "index": 8,
       "finding_id": "freight-finding-8",
-      "sha256": "c8c29801044b389d3fee58f0ce400fcedccd065bd4d4f3e7c4fad99b2ffa695e"
+      "sha256": "795a88b6422bc8bbe1285aaa89d3ec01f8027a3398653734463bb81e9feb1718"
     },
     {
       "index": 9,
       "finding_id": "freight-finding-9",
-      "sha256": "5ee0066eeeae89de6e3f128cf64ce5a13c0fe64abd3d51b84d93959870e4cfd4"
+      "sha256": "3aa9bf361c38d9f0d723f680f3ee1dbb8bd0f23f399c490383f6b2e0b66236ba"
     },
     {
       "index": 10,
       "finding_id": "freight-finding-10",
-      "sha256": "758319526df8eba2f1fdd918cd4b16909ac43e43be46487c7ece2d48a47e3c26"
+      "sha256": "0758daae8ae4a4f33fb23ac79048a1947b1b6f67dfd9b110070587ddf7b7ffa4"
     },
     {
       "index": 11,
       "finding_id": "freight-finding-11",
-      "sha256": "762d24c9c9ec8ef002925286d01cb080c289e406c96baf9fbebbee6dd3d513d4"
+      "sha256": "cd1d182d45f4489c1417bf75c676839b0c20e342bfb49f2c65e2f9c2d7d3925c"
     },
     {
       "index": 12,
       "finding_id": "freight-finding-12",
-      "sha256": "03e4f7e068717565bc68aa4e17b3c5ce74e47370c558c763bcc27959097075be"
+      "sha256": "a13942e52d14de75cf892760f2c22cdedab544875d4260c3a72621763e4140ca"
     },
     {
       "index": 13,
       "finding_id": "freight-finding-13",
-      "sha256": "d0581a6297c1513b34eff240943e370d0d7f5a71dff759fc851391a3c3e5a298"
+      "sha256": "6f7c891d1e8c8a1c0ef5f5fd4bfa198c242ee9e639d5a72b0721e5a107d9795a"
     },
     {
       "index": 14,
       "finding_id": "freight-finding-14",
-      "sha256": "47dfdc1c32470cd2bf72718ee511772f749f5c5b33771681ad72cca41d2b8a26"
+      "sha256": "b9bf8e5ec7c3fe795bcac72437b8955350f74b98977d3c2be6dd7909ff0f5327"
     },
     {
       "index": 15,
@@ -98,7 +99,7 @@
     {
       "index": 16,
       "finding_id": "invoices_ap-finding-1",
-      "sha256": "8176078594887979730f32501b36e12d957407a5c12ff15c1f5e9364977225ef"
+      "sha256": "d37325da9c93e53fddf247bec1d8ed4a66bc2506140038297697344cb3c274a6"
     },
     {
       "index": 17,
@@ -118,32 +119,32 @@
     {
       "index": 20,
       "finding_id": "invoices_ap-finding-5",
-      "sha256": "d28f11697da0c38a6c5a4ec9be11ad13e0f4c609797332e5f8711dd9e8cc4b21"
+      "sha256": "40456c543b41685358bf348e2eb16f7fe30c91ebed374156bc69bd2bea3f641c"
     },
     {
       "index": 21,
       "finding_id": "invoices_ap-finding-6",
-      "sha256": "94938078f5b986abddfc2225d551011439fe2a9d5489c96b6f397ee95d799167"
+      "sha256": "fe3b397f3cd4b7cbd7e711a2de430b39d715f086ac6a5d4e54b306bb5b880bee"
     },
     {
       "index": 22,
       "finding_id": "invoices_ap-finding-7",
-      "sha256": "a49e3fab98fddb6c9b8413d89ed509c7a3f454578f28dae58ba59435e8be4da9"
+      "sha256": "e8e81fb6062078951e62126a4bf6702527d521b5a2049db746577a14a4cc9500"
     },
     {
       "index": 23,
       "finding_id": "invoices_ap-finding-8",
-      "sha256": "c711e03d0fca22b52cabad5b2804d3ebf87fbdbf9f1f3c1bf896449b87ad0bd4"
+      "sha256": "b9b86509f8df932a070fc48fc237a57d557299838585efd09250cefaa2b6e8ac"
     },
     {
       "index": 24,
       "finding_id": "invoices_ap-finding-9",
-      "sha256": "96d6a980ad0e3e7d1c7752b80452dad76a3bda06563988d0060f65029dc2e4d6"
+      "sha256": "595f164e44e5ce709c591819ac6f4fc172c54378d86b2ca1d7822fce888992bd"
     },
     {
       "index": 25,
       "finding_id": "invoices_ap-finding-10",
-      "sha256": "ae9a4919f9f46675c6c49204bead94ce85bae986e5b75af9d74d6a4e56fe9497"
+      "sha256": "6eed4fce899f8a21cf496aaed651ac2aa854cfb3ce1f493709dbd58899ce40cc"
     },
     {
       "index": 26,
@@ -153,82 +154,82 @@
     {
       "index": 27,
       "finding_id": "invoices_ap-finding-12",
-      "sha256": "c7fc524b8a114c53c98e0433959e6010e27cd468bf4fecee357a7951f3836e58"
+      "sha256": "d8ce0c2967278f70cd571414c5a1e1c91eef0713c14c225abe5057d3eb7b91ef"
     },
     {
       "index": 28,
       "finding_id": "invoices_ap-finding-13",
-      "sha256": "8d8cc2216ee7c535fb951fddd57d155b3e9a069bf936eac9bc0952a96e81fb16"
+      "sha256": "6aab7c933197bd64cdee3ed07970e4ca41c0acdd67e61a47b97988f1b7582c1b"
     },
     {
       "index": 29,
       "finding_id": "invoices_ap-finding-14",
-      "sha256": "de6b3cec41f197287785ae007eccc9ac3249c39c4fd680aba0f414b42508afcd"
+      "sha256": "d51f571bf37e7f52106409736a49affda692062bedfef328cbc194ddedfc3c42"
     },
     {
       "index": 30,
       "finding_id": "insurance_claims-finding-0",
-      "sha256": "b2bde8e806b7413e1189b741c7580b42d7292a3cb05a981a5ff9f92b6fbf9759"
+      "sha256": "1c6cc241d4d6d1e41fe2b0650fca9fb4712f40ad3a687e0c380e4480f56ee5f3"
     },
     {
       "index": 31,
       "finding_id": "insurance_claims-finding-1",
-      "sha256": "e42e7822cce61971143de8e6c6d8c5e4f00d82da4982a2ed18287014c201ea31"
+      "sha256": "5e3cff4b823c6e52c3ca63ee9b61ae9043e1bbeb009cfaff66d10e6b7219f4fb"
     },
     {
       "index": 32,
       "finding_id": "insurance_claims-finding-2",
-      "sha256": "93d3e9440f028ecee0f102e3ed4c6e6da038e6e5589bd7d2ce14c15aa3752109"
+      "sha256": "ebd2932f5048cef5ddf60d3e1e280394811293921b71f08b746c5f6e8bb28a97"
     },
     {
       "index": 33,
       "finding_id": "insurance_claims-finding-3",
-      "sha256": "322a6950b7706a6c5e55814fd37b5cf5a8f993d4c3d8c83be69fde42f1e594da"
+      "sha256": "2a7eeb526aab83b97a362177778f1f14870dc4cbe8983710a80e06fc3401742d"
     },
     {
       "index": 34,
       "finding_id": "insurance_claims-finding-4",
-      "sha256": "a63107a76438a503bb068916e1056e7f065e7352af1b5e37024901e8f67828f7"
+      "sha256": "d94a5f4c9343f5d27b34143260e033612da261528bfc39cfb62d91bf11b6a15e"
     },
     {
       "index": 35,
       "finding_id": "insurance_claims-finding-5",
-      "sha256": "fdcfc4f2a8bbf86e955fbbe4782a4e9b6a51ff22fc01cd5a2d9dfeec25d68788"
+      "sha256": "b046988b86fc528c09e06ba0416f2250f45b4e29646e7e828890e3e56c81d7c6"
     },
     {
       "index": 36,
       "finding_id": "insurance_claims-finding-6",
-      "sha256": "8f5c020833366dd45f9af5785856a78559a36c7bb72d60bb9e9668b711b9a3b0"
+      "sha256": "8038beeadab7ef9436ca8c1ac704f4cca43ab6794c06715215e8a80d8407568b"
     },
     {
       "index": 37,
       "finding_id": "insurance_claims-finding-7",
-      "sha256": "b932b78e925bd8f9b29722e476538a7b1e7051ee07957950025f5a12661f5f22"
+      "sha256": "0ec43f1cc3b5d032af6fb509e38d2c14754bf987d6b56e72b8007f99faff5512"
     },
     {
       "index": 38,
       "finding_id": "insurance_claims-finding-8",
-      "sha256": "f79a832c33e3e514e6f6fab2aafa5372254f67a2aded07fb7d1ffe56bd4783cc"
+      "sha256": "35237863a6a54752ee6250c31b0b1e72e17e464f10e5ac7c8fd8ff9617d3e216"
     },
     {
       "index": 39,
       "finding_id": "insurance_claims-finding-9",
-      "sha256": "a0df37e8360b2899d23e6705cb586912db115ebf081c390ef17963cee9bdc556"
+      "sha256": "cec89b877bbcbe2fb52972c3cdfd2cd6c381947e09688dcb2ad2c5988409ddb4"
     },
     {
       "index": 40,
       "finding_id": "insurance_claims-finding-10",
-      "sha256": "87023ef55d32e2ce9c8b0cda7305260667043ae494c060222bddb7832b34d700"
+      "sha256": "d41ea739e3fca6577b7c7ffa2a33f039b412dfd8f9efff89961dcfa0c5af0366"
     },
     {
       "index": 41,
       "finding_id": "insurance_claims-finding-11",
-      "sha256": "87c2cf2769932ccc0eca45f160afd60ea50f399e5c95d632c00cc46c124aa51b"
+      "sha256": "ac6b33c0ec39af126940e7375f074ec1736e57ee0955e5808fc8d67c47facde3"
     },
     {
       "index": 42,
       "finding_id": "insurance_claims-finding-12",
-      "sha256": "e2211e46ddbff48b8ecaced31be9edcff1930fc0b02f8567a68785c04667eee1"
+      "sha256": "b7facb806e929ca47c61ed74908e9ce5b86ee8a26bc70bd730ca3f67197f88ba"
     },
     {
       "index": 43,
@@ -238,8 +239,8 @@
     {
       "index": 44,
       "finding_id": "insurance_claims-finding-14",
-      "sha256": "3fd3c9c0b3791a675c6b2bcba628cc402e4b157a0feb98758eff83026f07dc67"
+      "sha256": "ef6e128da8aaf7d3b09104f23da0f26f9cb982fedc22eebe9797e84b7980290a"
     }
   ],
-  "pack_sha256": "8f6ccf9c16ab42ac5bb9d5e3993dfdfe1b5ab93775bbd44d67cba2d32d3c585b"
+  "pack_sha256": "0dc129f41fb5ba813dc195784a39b1f4933cdc05265c53915fc43a29b229234e"
 }

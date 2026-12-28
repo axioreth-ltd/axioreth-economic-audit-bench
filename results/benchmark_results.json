@@ -1,8 +1,9 @@
 {
   "metadata": {
-    "benchmark": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark v1.0.0",
+    "benchmark": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark v2.0.0",
     "python": "3.12.16",
     "bootstrap_resamples": 1000,
+    "conformal_triage": "Split Conformal 3-Tier Selective Abstention (alpha_strict=0.01 Auto-Flag, alpha_review=0.05 Human-Review, >0.05 Auto-Approve)",
     "review_cost_assumptions_usd": {
       "freight": 18.0,
       "invoices_ap": 35.0,
@@ -15,11 +16,12 @@
       "id": "freight_AxiorethPublicHybrid",
       "domain": "freight",
       "detector": "AxiorethPublicHybrid",
-      "pr_auc": 0.9834,
+      "pr_auc": 0.9831,
       "pr_auc_ci95": [
-        0.973,
-        0.9922
+        0.9726,
+        0.992
       ],
+      "roc_auc": 0.9961,
       "f1": 0.9591,
       "f1_ci95": [
         0.9395,
@@ -31,8 +33,47 @@
       "leakage_missed_usd": 246.73,
       "review_cost_usd": 4050.0,
       "net_economic_savings_usd": 19379.66,
-      "throughput_rec_s": 2085455.1,
-      "est_cpu_joules_per_1m": 7.26
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9641,
+        "empirical_auto_flag_fpr_at_01": 0.0038,
+        "auto_approve_share": 0.8411,
+        "human_review_share": 0.0311,
+        "auto_flag_share": 0.1278,
+        "auto_approve_clean_precision": 0.9934,
+        "triage_anomaly_recall": 0.9583,
+        "triage_net_savings_usd": 21534.43,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 23676.4
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.08772,
+            "missed_exposure_usd": 7181.22
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.03704,
+            "missed_exposure_usd": 4158.5
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.00719,
+            "missed_exposure_usd": 107.71
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.00278,
+            "missed_exposure_usd": 28.52
+          }
+        ]
+      },
+      "throughput_rec_s": 1607171.5,
+      "est_cpu_joules_per_1m": 9.4
     },
     {
       "id": "freight_NaiveRulesOnly",
@@ -43,6 +84,7 @@
         0.7736,
         0.8639
       ],
+      "roc_auc": 0.8958,
       "f1": 0.8837,
       "f1_ci95": [
         0.8505,
@@ -54,64 +96,184 @@
       "leakage_missed_usd": 4002.8,
       "review_cost_usd": 3420.0,
       "net_economic_savings_usd": 16253.6,
-      "throughput_rec_s": 403499060.9,
-      "est_cpu_joules_per_1m": 0.09
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 1.0,
+        "empirical_auto_flag_fpr_at_01": 0.0,
+        "auto_approve_share": 0.8944,
+        "human_review_share": 0.0,
+        "auto_flag_share": 0.1056,
+        "auto_approve_clean_precision": 0.9689,
+        "triage_anomaly_recall": 0.7917,
+        "triage_net_savings_usd": 18818.6,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 23676.4
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 23676.4
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 23676.4
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.03106,
+            "missed_exposure_usd": 4002.8
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.03106,
+            "missed_exposure_usd": 4002.8
+          }
+        ]
+      },
+      "throughput_rec_s": 271656662.6,
+      "est_cpu_joules_per_1m": 0.1
     },
     {
       "id": "freight_IsolationForest",
       "domain": "freight",
       "detector": "IsolationForest",
-      "pr_auc": 0.6279,
+      "pr_auc": 0.6844,
       "pr_auc_ci95": [
-        0.565,
-        0.6853
+        0.6263,
+        0.7376
       ],
-      "f1": 0.5842,
+      "roc_auc": 0.9149,
+      "f1": 0.6188,
       "f1_ci95": [
-        0.5328,
-        0.6272
+        0.5704,
+        0.6619
       ],
-      "precision": 0.4971,
-      "recall": 0.7083,
-      "leakage_prevented_usd": 21679.45,
-      "leakage_missed_usd": 1996.95,
-      "review_cost_usd": 6156.0,
-      "net_economic_savings_usd": 15523.45,
-      "throughput_rec_s": 11971.9,
-      "est_cpu_joules_per_1m": 1237.4
+      "precision": 0.5013,
+      "recall": 0.8083,
+      "leakage_prevented_usd": 22386.19,
+      "leakage_missed_usd": 1290.2,
+      "review_cost_usd": 6966.0,
+      "net_economic_savings_usd": 15420.19,
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9481,
+        "empirical_auto_flag_fpr_at_01": 0.0045,
+        "auto_approve_share": 0.8817,
+        "human_review_share": 0.0778,
+        "auto_flag_share": 0.0406,
+        "auto_approve_clean_precision": 0.9319,
+        "triage_anomaly_recall": 0.55,
+        "triage_net_savings_usd": 15393.11,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 23676.4
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.09415,
+            "missed_exposure_usd": 10001.72
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.07654,
+            "missed_exposure_usd": 6427.07
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.05425,
+            "missed_exposure_usd": 3845.88
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.03889,
+            "missed_exposure_usd": 2002.16
+          }
+        ]
+      },
+      "throughput_rec_s": 12898.4,
+      "est_cpu_joules_per_1m": 1162.62
     },
     {
       "id": "freight_LocalOutlierFactor",
       "domain": "freight",
       "detector": "LocalOutlierFactor",
-      "pr_auc": 0.9994,
+      "pr_auc": 0.999,
       "pr_auc_ci95": [
-        0.9985,
-        0.9999
+        0.9979,
+        0.9998
       ],
+      "roc_auc": 0.9999,
       "f1": 0.9677,
       "f1_ci95": [
-        0.9496,
-        0.9832
+        0.9498,
+        0.9833
       ],
       "precision": 1.0,
       "recall": 0.9375,
-      "leakage_prevented_usd": 23499.26,
-      "leakage_missed_usd": 177.13,
+      "leakage_prevented_usd": 23489.16,
+      "leakage_missed_usd": 187.23,
       "review_cost_usd": 4050.0,
-      "net_economic_savings_usd": 19449.26,
-      "throughput_rec_s": 58453.5,
-      "est_cpu_joules_per_1m": 256.59
+      "net_economic_savings_usd": 19439.16,
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9679,
+        "empirical_auto_flag_fpr_at_01": 0.0103,
+        "auto_approve_share": 0.8389,
+        "human_review_share": 0.0189,
+        "auto_flag_share": 0.1422,
+        "auto_approve_clean_precision": 1.0,
+        "triage_anomaly_recall": 1.0,
+        "triage_net_savings_usd": 21912.4,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 23676.4
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.08772,
+            "missed_exposure_usd": 12884.64
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.03704,
+            "missed_exposure_usd": 6545.12
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          }
+        ]
+      },
+      "throughput_rec_s": 61900.2,
+      "est_cpu_joules_per_1m": 241.48
     },
     {
       "id": "invoices_ap_AxiorethPublicHybrid",
       "domain": "invoices_ap",
       "detector": "AxiorethPublicHybrid",
-      "pr_auc": 0.9968,
+      "pr_auc": 0.997,
       "pr_auc_ci95": [
-        0.9937,
-        0.9991
+        0.9939,
+        0.9993
       ],
+      "roc_auc": 0.9996,
       "f1": 0.9756,
       "f1_ci95": [
         0.9596,
@@ -123,8 +285,47 @@
       "leakage_missed_usd": 0.0,
       "review_cost_usd": 8820.0,
       "net_economic_savings_usd": 1275533.61,
-      "throughput_rec_s": 2767110.6,
-      "est_cpu_joules_per_1m": 5.47
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9462,
+        "empirical_auto_flag_fpr_at_01": 0.0141,
+        "auto_approve_share": 0.82,
+        "human_review_share": 0.0344,
+        "auto_flag_share": 0.1456,
+        "auto_approve_clean_precision": 1.0,
+        "triage_anomaly_recall": 1.0,
+        "triage_net_savings_usd": 1279891.11,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 1284353.61
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.08772,
+            "missed_exposure_usd": 406474.37
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.03704,
+            "missed_exposure_usd": 110751.41
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          }
+        ]
+      },
+      "throughput_rec_s": 1935902.2,
+      "est_cpu_joules_per_1m": 7.81
     },
     {
       "id": "invoices_ap_NaiveRulesOnly",
@@ -135,6 +336,7 @@
         0.8335,
         0.9087
       ],
+      "roc_auc": 0.9271,
       "f1": 0.9213,
       "f1_ci95": [
         0.8942,
@@ -146,68 +348,188 @@
       "leakage_missed_usd": 73868.44,
       "review_cost_usd": 7175.0,
       "net_economic_savings_usd": 1203310.17,
-      "throughput_rec_s": 437319896.6,
-      "est_cpu_joules_per_1m": 0.08
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 1.0,
+        "empirical_auto_flag_fpr_at_01": 0.0,
+        "auto_approve_share": 0.8861,
+        "human_review_share": 0.0,
+        "auto_flag_share": 0.1139,
+        "auto_approve_clean_precision": 0.9781,
+        "triage_anomaly_recall": 0.8542,
+        "triage_net_savings_usd": 1208691.42,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 1284353.61
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 1284353.61
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 1284353.61
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.02194,
+            "missed_exposure_usd": 73868.44
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.02194,
+            "missed_exposure_usd": 73868.44
+          }
+        ]
+      },
+      "throughput_rec_s": 294742222.8,
+      "est_cpu_joules_per_1m": 0.1
     },
     {
       "id": "invoices_ap_IsolationForest",
       "domain": "invoices_ap",
       "detector": "IsolationForest",
-      "pr_auc": 0.8616,
+      "pr_auc": 0.868,
       "pr_auc_ci95": [
-        0.8274,
-        0.8933
+        0.8311,
+        0.9004
       ],
-      "f1": 0.6935,
+      "roc_auc": 0.9756,
+      "f1": 0.6783,
       "f1_ci95": [
-        0.652,
-        0.7297
+        0.6375,
+        0.7172
       ],
-      "precision": 0.5394,
-      "recall": 0.9708,
-      "leakage_prevented_usd": 1281427.89,
-      "leakage_missed_usd": 2925.72,
-      "review_cost_usd": 15120.0,
-      "net_economic_savings_usd": 1266307.89,
-      "throughput_rec_s": 13950.9,
-      "est_cpu_joules_per_1m": 1074.79
+      "precision": 0.52,
+      "recall": 0.975,
+      "leakage_prevented_usd": 1281212.29,
+      "leakage_missed_usd": 3141.32,
+      "review_cost_usd": 15750.0,
+      "net_economic_savings_usd": 1265462.29,
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9417,
+        "empirical_auto_flag_fpr_at_01": 0.016,
+        "auto_approve_share": 0.8339,
+        "human_review_share": 0.0706,
+        "auto_flag_share": 0.0956,
+        "auto_approve_clean_precision": 0.9787,
+        "triage_anomaly_recall": 0.8667,
+        "triage_net_savings_usd": 1260940.93,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 1284353.61
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.08947,
+            "missed_exposure_usd": 406044.23
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.05432,
+            "missed_exposure_usd": 82859.07
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.02745,
+            "missed_exposure_usd": 28717.25
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.01597,
+            "missed_exposure_usd": 12902.18
+          }
+        ]
+      },
+      "throughput_rec_s": 11633.0,
+      "est_cpu_joules_per_1m": 1285.98
     },
     {
       "id": "invoices_ap_LocalOutlierFactor",
       "domain": "invoices_ap",
       "detector": "LocalOutlierFactor",
-      "pr_auc": 1.0,
+      "pr_auc": 0.9989,
       "pr_auc_ci95": [
-        1.0,
+        0.9971,
         1.0
       ],
-      "f1": 0.9938,
+      "roc_auc": 0.9998,
+      "f1": 0.9756,
       "f1_ci95": [
-        0.9856,
-        1.0
+        0.961,
+        0.9877
       ],
-      "precision": 0.9877,
+      "precision": 0.9524,
       "recall": 1.0,
       "leakage_prevented_usd": 1284353.61,
       "leakage_missed_usd": 0.0,
-      "review_cost_usd": 8505.0,
-      "net_economic_savings_usd": 1275848.61,
-      "throughput_rec_s": 64164.5,
-      "est_cpu_joules_per_1m": 233.88
+      "review_cost_usd": 8820.0,
+      "net_economic_savings_usd": 1275533.61,
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9346,
+        "empirical_auto_flag_fpr_at_01": 0.0135,
+        "auto_approve_share": 0.81,
+        "human_review_share": 0.045,
+        "auto_flag_share": 0.145,
+        "auto_approve_clean_precision": 1.0,
+        "triage_anomaly_recall": 1.0,
+        "triage_net_savings_usd": 1279234.86,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 1284353.61
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.08772,
+            "missed_exposure_usd": 410059.93
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.03704,
+            "missed_exposure_usd": 110460.55
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          }
+        ]
+      },
+      "throughput_rec_s": 49207.0,
+      "est_cpu_joules_per_1m": 304.65
     },
     {
       "id": "insurance_claims_AxiorethPublicHybrid",
       "domain": "insurance_claims",
       "detector": "AxiorethPublicHybrid",
-      "pr_auc": 0.9853,
+      "pr_auc": 0.9848,
       "pr_auc_ci95": [
-        0.9735,
-        0.9942
+        0.9723,
+        0.994
       ],
+      "roc_auc": 0.9981,
       "f1": 0.9412,
       "f1_ci95": [
         0.9174,
-        0.9605
+        0.9607
       ],
       "precision": 0.8889,
       "recall": 1.0,
@@ -215,8 +537,47 @@
       "leakage_missed_usd": 0.0,
       "review_cost_usd": 25650.0,
       "net_economic_savings_usd": 2072804.71,
-      "throughput_rec_s": 3141964.5,
-      "est_cpu_joules_per_1m": 4.82
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9199,
+        "empirical_auto_flag_fpr_at_01": 0.0192,
+        "auto_approve_share": 0.7972,
+        "human_review_share": 0.0528,
+        "auto_flag_share": 0.15,
+        "auto_approve_clean_precision": 1.0,
+        "triage_anomaly_recall": 1.0,
+        "triage_net_savings_usd": 2083017.21,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 2098454.71
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.08772,
+            "missed_exposure_usd": 1254934.83
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.04012,
+            "missed_exposure_usd": 491637.79
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          }
+        ]
+      },
+      "throughput_rec_s": 1014376.5,
+      "est_cpu_joules_per_1m": 14.92
     },
     {
       "id": "insurance_claims_NaiveRulesOnly",
@@ -227,6 +588,7 @@
         0.3686,
         0.4771
       ],
+      "roc_auc": 0.6667,
       "f1": 0.5,
       "f1_ci95": [
         0.4266,
@@ -238,21 +600,61 @@
       "leakage_missed_usd": 1563171.42,
       "review_cost_usd": 7600.0,
       "net_economic_savings_usd": 527683.3,
-      "throughput_rec_s": 325849450.3,
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 1.0,
+        "empirical_auto_flag_fpr_at_01": 0.0,
+        "auto_approve_share": 0.9556,
+        "human_review_share": 0.0,
+        "auto_flag_share": 0.0444,
+        "auto_approve_clean_precision": 0.907,
+        "triage_anomaly_recall": 0.3333,
+        "triage_net_savings_usd": 533383.3,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 2098454.71
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.09302,
+            "missed_exposure_usd": 1563171.42
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.09302,
+            "missed_exposure_usd": 1563171.42
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.09302,
+            "missed_exposure_usd": 1563171.42
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.09302,
+            "missed_exposure_usd": 1563171.42
+          }
+        ]
+      },
+      "throughput_rec_s": 294357855.7,
       "est_cpu_joules_per_1m": 0.1
     },
     {
       "id": "insurance_claims_IsolationForest",
       "domain": "insurance_claims",
       "detector": "IsolationForest",
-      "pr_auc": 0.9405,
+      "pr_auc": 0.9458,
       "pr_auc_ci95": [
-        0.9133,
-        0.9628
+        0.9187,
+        0.9677
       ],
+      "roc_auc": 0.9934,
       "f1": 0.8939,
       "f1_ci95": [
-        0.8664,
+        0.8662,
         0.9196
       ],
       "precision": 0.8081,
@@ -261,33 +663,112 @@
       "leakage_missed_usd": 0.0,
       "review_cost_usd": 28215.0,
       "net_economic_savings_usd": 2070239.71,
-      "throughput_rec_s": 11541.4,
-      "est_cpu_joules_per_1m": 1299.77
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9417,
+        "empirical_auto_flag_fpr_at_01": 0.0205,
+        "auto_approve_share": 0.8161,
+        "human_review_share": 0.0389,
+        "auto_flag_share": 0.145,
+        "auto_approve_clean_precision": 1.0,
+        "triage_anomaly_recall": 1.0,
+        "triage_net_savings_usd": 2085605.96,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 2098454.71
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.09006,
+            "missed_exposure_usd": 694282.04
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.0463,
+            "missed_exposure_usd": 204091.74
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.00327,
+            "missed_exposure_usd": 13918.08
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          }
+        ]
+      },
+      "throughput_rec_s": 13240.4,
+      "est_cpu_joules_per_1m": 1132.99
     },
     {
       "id": "insurance_claims_LocalOutlierFactor",
       "domain": "insurance_claims",
       "detector": "LocalOutlierFactor",
-      "pr_auc": 0.9989,
+      "pr_auc": 0.9984,
       "pr_auc_ci95": [
-        0.9971,
-        1.0
+        0.9962,
+        0.9998
       ],
-      "f1": 0.9938,
+      "roc_auc": 0.9998,
+      "f1": 0.9756,
       "f1_ci95": [
-        0.9845,
-        1.0
+        0.9597,
+        0.9875
       ],
-      "precision": 0.9877,
+      "precision": 0.9524,
       "recall": 1.0,
       "leakage_prevented_usd": 2098454.71,
       "leakage_missed_usd": 0.0,
-      "review_cost_usd": 23085.0,
-      "net_economic_savings_usd": 2075369.71,
-      "throughput_rec_s": 66176.4,
-      "est_cpu_joules_per_1m": 226.78
+      "review_cost_usd": 23940.0,
+      "net_economic_savings_usd": 2074514.71,
+      "conformal_triage": {
+        "alpha_strict": 0.01,
+        "alpha_review": 0.05,
+        "empirical_clean_coverage_at_05": 0.9359,
+        "empirical_auto_flag_fpr_at_01": 0.0179,
+        "auto_approve_share": 0.8111,
+        "human_review_share": 0.04,
+        "auto_flag_share": 0.1489,
+        "auto_approve_clean_precision": 1.0,
+        "triage_anomaly_recall": 1.0,
+        "triage_net_savings_usd": 2085249.71,
+        "risk_coverage_curve": [
+          {
+            "auto_approve_coverage": 1.0,
+            "residual_anomaly_risk": 0.13333,
+            "missed_exposure_usd": 2098454.71
+          },
+          {
+            "auto_approve_coverage": 0.95,
+            "residual_anomaly_risk": 0.08772,
+            "missed_exposure_usd": 1899366.86
+          },
+          {
+            "auto_approve_coverage": 0.9,
+            "residual_anomaly_risk": 0.03704,
+            "missed_exposure_usd": 1188273.03
+          },
+          {
+            "auto_approve_coverage": 0.85,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          },
+          {
+            "auto_approve_coverage": 0.8,
+            "residual_anomaly_risk": 0.0,
+            "missed_exposure_usd": 0.0
+          }
+        ]
+      },
+      "throughput_rec_s": 72537.4,
+      "est_cpu_joules_per_1m": 206.79
     }
   ],
-  "audit_receipt_merkle_root": "c4d3a439f418647be0fb251039a5ba1cd657180e404b2a381684bbdcf4b8d6ec",
-  "audit_receipt_pack_sha256": "8f6ccf9c16ab42ac5bb9d5e3993dfdfe1b5ab93775bbd44d67cba2d32d3c585b"
+  "audit_receipt_merkle_root": "09af34d2680048bb3488887d413c4b5be22517899e103083b9797c61d097cb73",
+  "audit_receipt_pack_sha256": "0dc129f41fb5ba813dc195784a39b1f4933cdc05265c53915fc43a29b229234e"
 }

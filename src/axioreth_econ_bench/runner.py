@@ -1,4 +1,4 @@
-"""Reproducible adversarial economic-agent benchmark with FP/FN cost curves, 95% CIs, and Merkle receipts."""
+"""Reproducible adversarial economic-agent benchmark v2.0.0 with FP/FN cost curves, Conformal Selective Abstention, 95% CIs, and Merkle receipts."""
 from __future__ import annotations
 import json
 import platform
@@ -6,7 +6,7 @@ import time
 from pathlib import Path
 import numpy as np
 from sklearn.ensemble import IsolationForest
-from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score
+from sklearn.metrics import average_precision_score, f1_score, precision_score, recall_score, roc_auc_score
 from sklearn.neighbors import LocalOutlierFactor
 from sklearn.preprocessing import RobustScaler
 
@@ -48,6 +48,75 @@ def axioreth_public_hybrid_score(X_tr: np.ndarray, X_te: np.ndarray, rule_flags_
     return 0.55 * z_norm + 0.45 * rule_flags_te
 
 
+def conformal_triage_analysis(
+    cal_normal_scores: np.ndarray,
+    test_scores: np.ndarray,
+    y_te: np.ndarray,
+    exp_te: np.ndarray,
+    rev_cost: float,
+    alpha_strict: float = 0.01,
+    alpha_review: float = 0.05,
+) -> dict:
+    """
+    Distribution-free Split Conformal Selective Abstention & Three-Tier Audit Triage:
+      - Tier 1 (Auto-Flag / Block): p <= alpha_strict (0.01) -> guaranteed <=1% clean false-flag rate
+      - Tier 2 (Human Review Queue): alpha_strict < p <= alpha_review (0.05) -> targeted analyst review
+      - Tier 3 (Auto-Approve): p > alpha_review (0.05) -> straight-through processing
+    """
+    n_cal = len(cal_normal_scores)
+    # Conformal p-value: fraction of calibration normal scores >= test score (with +1 finite-sample correction)
+    sorted_cal = np.sort(cal_normal_scores)
+    # count(cal >= s) = n_cal - searchsorted(sorted_cal, s, side='left')
+    ge_counts = n_cal - np.searchsorted(sorted_cal, test_scores, side="left")
+    p_vals = (ge_counts + 1.0) / (n_cal + 1.0)
+
+    auto_flag = p_vals <= alpha_strict
+    human_review = (p_vals > alpha_strict) & (p_vals <= alpha_review)
+    auto_approve = p_vals > alpha_review
+
+    clean_mask = y_te == 0
+    anom_mask = y_te == 1
+
+    clean_cov_05 = float(np.mean(auto_approve[clean_mask])) if np.any(clean_mask) else 0.0
+    strict_fpr_01 = float(np.mean(auto_flag[clean_mask])) if np.any(clean_mask) else 0.0
+    auto_approve_clean_rate = float(np.mean(clean_mask[auto_approve])) if np.any(auto_approve) else 1.0
+    triage_recall = float(np.mean((auto_flag | human_review)[anom_mask])) if np.any(anom_mask) else 0.0
+
+    # Economic impact: Auto-Flag + Human-Review prevent anomaly leakage; only Human-Review pays full analyst cost
+    # (Auto-Flag pays 25% lightweight verification cost)
+    caught = (auto_flag | human_review) & anom_mask
+    leakage_prevented = float(exp_te[caught].sum())
+    triage_cost = float(human_review.sum()) * rev_cost + float(auto_flag.sum()) * (0.25 * rev_cost)
+    triage_net_savings = leakage_prevented - triage_cost
+
+    # Risk-Coverage curve at selective abstention levels (auto-approve bottom q% lowest-score records)
+    risk_cov = []
+    for cov_target in [1.0, 0.95, 0.90, 0.85, 0.80]:
+        cut = float(np.quantile(test_scores, cov_target))
+        approved = test_scores <= cut
+        miss_rate = float(np.mean(y_te[approved] == 1)) if np.any(approved) else 0.0
+        missed_usd = float(exp_te[approved & anom_mask].sum())
+        risk_cov.append({
+            "auto_approve_coverage": cov_target,
+            "residual_anomaly_risk": round(miss_rate, 5),
+            "missed_exposure_usd": round(missed_usd, 2),
+        })
+
+    return {
+        "alpha_strict": alpha_strict,
+        "alpha_review": alpha_review,
+        "empirical_clean_coverage_at_05": round(clean_cov_05, 4),
+        "empirical_auto_flag_fpr_at_01": round(strict_fpr_01, 4),
+        "auto_approve_share": round(float(np.mean(auto_approve)), 4),
+        "human_review_share": round(float(np.mean(human_review)), 4),
+        "auto_flag_share": round(float(np.mean(auto_flag)), 4),
+        "auto_approve_clean_precision": round(auto_approve_clean_rate, 4),
+        "triage_anomaly_recall": round(triage_recall, 4),
+        "triage_net_savings_usd": round(triage_net_savings, 2),
+        "risk_coverage_curve": risk_cov,
+    }
+
+
 def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
     output_dir.mkdir(parents=True, exist_ok=True)
     records = []
@@ -55,17 +124,21 @@ def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
 
     for domain in DOMAINS:
         X, rule_flags, y, exposure = generate_domain_scenario(domain, n=3000, anomaly_rate=0.08, seed=42)
-        # Split normal-only train (first 1200 normal rows) vs held-out mixed test (remaining rows)
         norm_idx = np.where(y == 0)[0]
+        # 900 normal fit + 300 held-out normal conformal calibration = 1200 normal train rows
+        fit_idx = norm_idx[:900]
+        cal_idx = norm_idx[900:1200]
         tr_idx = norm_idx[:1200]
         te_mask = np.ones(len(y), dtype=bool)
         te_mask[tr_idx] = False
-        X_tr = X[tr_idx]
+        X_fit, rf_fit = X[fit_idx], rule_flags[fit_idx]
+        X_cal, rf_cal = X[cal_idx], rule_flags[cal_idx]
         X_te, rf_te, y_te, exp_te = X[te_mask], rule_flags[te_mask], y[te_mask], exposure[te_mask]
         rev_cost = REVIEW_COST_PER_FLAG_USD[domain]
 
-        scaler = RobustScaler().fit(X_tr)
-        Z_tr = np.clip(scaler.transform(X_tr), -10.0, 10.0)
+        scaler = RobustScaler().fit(X_fit)
+        Z_fit = np.clip(scaler.transform(X_fit), -10.0, 10.0)
+        Z_cal = np.clip(scaler.transform(X_cal), -10.0, 10.0)
         Z_te = np.clip(scaler.transform(X_te), -10.0, 10.0)
 
         detectors = ["AxiorethPublicHybrid", "NaiveRulesOnly", "IsolationForest", "LocalOutlierFactor"]
@@ -73,19 +146,22 @@ def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
             c0 = time.process_time()
             w0 = time.perf_counter()
             if det == "AxiorethPublicHybrid":
-                scores = axioreth_public_hybrid_score(X_tr, X_te, rf_te)
+                cal_scores = axioreth_public_hybrid_score(X_fit, X_cal, rf_cal)
+                scores = axioreth_public_hybrid_score(X_fit, X_te, rf_te)
             elif det == "NaiveRulesOnly":
+                cal_scores = rf_cal.copy()
                 scores = rf_te.copy()
             elif det == "IsolationForest":
-                clf = IsolationForest(n_estimators=150, random_state=42, n_jobs=1).fit(Z_tr)
+                clf = IsolationForest(n_estimators=150, random_state=42, n_jobs=1).fit(Z_fit)
+                cal_scores = -clf.score_samples(Z_cal)
                 scores = -clf.score_samples(Z_te)
             else:
-                clf = LocalOutlierFactor(n_neighbors=20, novelty=True, n_jobs=1).fit(Z_tr)
+                clf = LocalOutlierFactor(n_neighbors=20, novelty=True, n_jobs=1).fit(Z_fit)
+                cal_scores = -clf.score_samples(Z_cal)
                 scores = -clf.score_samples(Z_te)
             wall_s = max(time.perf_counter() - w0, 1e-9)
             cpu_s = max(time.process_time() - c0, 1e-9)
 
-            # Cost-optimal operating point on FP/FN economic curve
             if det == "NaiveRulesOnly":
                 thresh = 0.5
             else:
@@ -100,6 +176,7 @@ def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
 
             preds = (scores >= thresh).astype(int)
             pr_auc, pr_lo, pr_hi = bootstrap_ci(y_te, scores, average_precision_score, n_boot=n_boot)
+            roc_auc = round(float(roc_auc_score(y_te, scores)), 4)
             f1, f1_lo, f1_hi = bootstrap_ci(y_te, preds, lambda yt, yp: f1_score(yt, yp, zero_division=0), n_boot=n_boot)
             prec = round(float(precision_score(y_te, preds, zero_division=0)), 4)
             rec = round(float(recall_score(y_te, preds, zero_division=0)), 4)
@@ -109,6 +186,7 @@ def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
             total_rev_cost = round(float((preds == 1).sum()) * rev_cost, 2)
             net_savings = round(tp_saved - total_rev_cost, 2)
             joules_1m = round((cpu_s * CPU_CORE_TDP_WATTS) * (1_000_000.0 / len(y_te)), 2)
+            triage = conformal_triage_analysis(cal_scores, scores, y_te, exp_te, rev_cost)
 
             rec_obj = {
                 "id": f"{domain}_{det}",
@@ -116,6 +194,7 @@ def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
                 "detector": det,
                 "pr_auc": pr_auc,
                 "pr_auc_ci95": [pr_lo, pr_hi],
+                "roc_auc": roc_auc,
                 "f1": f1,
                 "f1_ci95": [f1_lo, f1_hi],
                 "precision": prec,
@@ -124,6 +203,7 @@ def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
                 "leakage_missed_usd": fn_missed,
                 "review_cost_usd": total_rev_cost,
                 "net_economic_savings_usd": net_savings,
+                "conformal_triage": triage,
                 "throughput_rec_s": round(len(y_te) / wall_s, 1),
                 "est_cpu_joules_per_1m": joules_1m,
             }
@@ -142,9 +222,10 @@ def run_all(output_dir: Path, n_boot: int = 1000) -> dict:
                     })
 
     metadata = {
-        "benchmark": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark v1.0.0",
+        "benchmark": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark v2.0.0",
         "python": platform.python_version(),
         "bootstrap_resamples": n_boot,
+        "conformal_triage": "Split Conformal 3-Tier Selective Abstention (alpha_strict=0.01 Auto-Flag, alpha_review=0.05 Human-Review, >0.05 Auto-Approve)",
         "review_cost_assumptions_usd": REVIEW_COST_PER_FLAG_USD,
         "energy_model": f"CPU process_time() * {CPU_CORE_TDP_WATTS}W single-core TDP proxy (CPU-only, $0 GPU)",
     }

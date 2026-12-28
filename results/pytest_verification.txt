@@ -6,4 +6,4 @@ collecting ... collected 1 item
 
 tests/test_econ_bench.py::test_economic_benchmark_and_merkle_receipts PASSED [100%]
 
-============================== 1 passed in 4.10s ===============================
+============================== 1 passed in 4.13s ===============================
