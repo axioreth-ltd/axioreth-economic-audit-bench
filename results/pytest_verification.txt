@@ -1,0 +1,9 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /workspace/axioreth/research-grants-11-industries/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspace/axioreth/research-grants-11-industries/repos/axioreth-economic-audit-bench
+collecting ... collected 1 item
+
+tests/test_econ_bench.py::test_economic_benchmark_and_merkle_receipts PASSED [100%]
+
+============================== 1 passed in 4.10s ===============================

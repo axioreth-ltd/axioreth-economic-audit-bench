@@ -1,0 +1,362 @@
+[
+  {
+    "id": "freight-finding-0",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9411,
+    "exposure_usd": 28.49,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-1",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9855,
+    "exposure_usd": 135.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-2",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9093,
+    "exposure_usd": 30.04,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-3",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9422,
+    "exposure_usd": 49.35,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-4",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9584,
+    "exposure_usd": 142.57,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-5",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9847,
+    "exposure_usd": 180.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-6",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.5114,
+    "exposure_usd": 60.43,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-7",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9509,
+    "exposure_usd": 13.35,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-8",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9032,
+    "exposure_usd": 10.62,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-9",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9436,
+    "exposure_usd": 34.18,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-10",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.959,
+    "exposure_usd": 66.87,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-11",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9619,
+    "exposure_usd": 326.9,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-12",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9933,
+    "exposure_usd": 270.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-13",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9641,
+    "exposure_usd": 135.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "freight-finding-14",
+    "domain": "freight",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9072,
+    "exposure_usd": 21.17,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-0",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9994,
+    "exposure_usd": 14500.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-1",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.5078,
+    "exposure_usd": 5685.27,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-2",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9987,
+    "exposure_usd": 7500.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-3",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9994,
+    "exposure_usd": 9500.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-4",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9995,
+    "exposure_usd": 7500.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-5",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9659,
+    "exposure_usd": 1123.71,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-6",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.5021,
+    "exposure_usd": 4022.55,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-7",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9654,
+    "exposure_usd": 1373.46,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-8",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9555,
+    "exposure_usd": 795.06,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-9",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9706,
+    "exposure_usd": 537.6,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-10",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.5011,
+    "exposure_usd": 1393.41,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-11",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.999,
+    "exposure_usd": 14500.0,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-12",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9952,
+    "exposure_usd": 9908.59,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-13",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.4976,
+    "exposure_usd": 1649.24,
+    "requires_human_review": true
+  },
+  {
+    "id": "invoices_ap-finding-14",
+    "domain": "invoices_ap",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9954,
+    "exposure_usd": 9756.76,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-0",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.4968,
+    "exposure_usd": 2679.96,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-1",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9487,
+    "exposure_usd": 557.43,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-2",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.4939,
+    "exposure_usd": 15443.47,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-3",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.4966,
+    "exposure_usd": 122.41,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-4",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9539,
+    "exposure_usd": 6356.66,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-5",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9481,
+    "exposure_usd": 2529.67,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-6",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9496,
+    "exposure_usd": 85.58,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-7",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.4908,
+    "exposure_usd": 1888.67,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-8",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9732,
+    "exposure_usd": 52005.25,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-9",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9556,
+    "exposure_usd": 8369.2,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-10",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.5056,
+    "exposure_usd": 22466.54,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-11",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.4875,
+    "exposure_usd": 12929.81,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-12",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.4806,
+    "exposure_usd": 14628.93,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-13",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.5053,
+    "exposure_usd": 490.76,
+    "requires_human_review": true
+  },
+  {
+    "id": "insurance_claims-finding-14",
+    "domain": "insurance_claims",
+    "detector": "AxiorethPublicHybrid",
+    "score": 0.9445,
+    "exposure_usd": 16539.0,
+    "requires_human_review": true
+  }
+]

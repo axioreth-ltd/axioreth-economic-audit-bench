@@ -1,0 +1,28 @@
+{
+  "title": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark (v1.0.0)",
+  "upload_type": "software",
+  "description": "Reproducible adversarial benchmark for economically consequential financial audit agents across Freight Billing, Supplier Invoices/AP Fraud, and Insurance Claims, with cost-weighted FP/FN economic loss curves, 95% bootstrap confidence intervals, and deterministic SHA-256 Merkle audit-receipt verification. Built by AXIORETH LTD.",
+  "creators": [
+    {
+      "name": "Razzaq, Bilal",
+      "affiliation": "AXIORETH LTD (UK Co. No. 17652441)"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "adversarial benchmark",
+    "financial crime",
+    "freight audit",
+    "invoice fraud",
+    "insurance claims",
+    "SHA-256 Merkle receipts",
+    "CPU efficiency"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "https://github.com/axioreth-ltd/axioreth-economic-audit-bench",
+      "scheme": "url"
+    }
+  ]
+}

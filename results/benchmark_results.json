@@ -1,0 +1,293 @@
+{
+  "metadata": {
+    "benchmark": "AXIORETH Adversarial Economic Agent & Tamper-Evident Audit Benchmark v1.0.0",
+    "python": "3.12.16",
+    "bootstrap_resamples": 1000,
+    "review_cost_assumptions_usd": {
+      "freight": 18.0,
+      "invoices_ap": 35.0,
+      "insurance_claims": 95.0
+    },
+    "energy_model": "CPU process_time() * 15.0W single-core TDP proxy (CPU-only, $0 GPU)"
+  },
+  "records": [
+    {
+      "id": "freight_AxiorethPublicHybrid",
+      "domain": "freight",
+      "detector": "AxiorethPublicHybrid",
+      "pr_auc": 0.9834,
+      "pr_auc_ci95": [
+        0.973,
+        0.9922
+      ],
+      "f1": 0.9591,
+      "f1_ci95": [
+        0.9395,
+        0.9766
+      ],
+      "precision": 0.9911,
+      "recall": 0.9292,
+      "leakage_prevented_usd": 23429.66,
+      "leakage_missed_usd": 246.73,
+      "review_cost_usd": 4050.0,
+      "net_economic_savings_usd": 19379.66,
+      "throughput_rec_s": 2085455.1,
+      "est_cpu_joules_per_1m": 7.26
+    },
+    {
+      "id": "freight_NaiveRulesOnly",
+      "domain": "freight",
+      "detector": "NaiveRulesOnly",
+      "pr_auc": 0.8194,
+      "pr_auc_ci95": [
+        0.7736,
+        0.8639
+      ],
+      "f1": 0.8837,
+      "f1_ci95": [
+        0.8505,
+        0.9146
+      ],
+      "precision": 1.0,
+      "recall": 0.7917,
+      "leakage_prevented_usd": 19673.6,
+      "leakage_missed_usd": 4002.8,
+      "review_cost_usd": 3420.0,
+      "net_economic_savings_usd": 16253.6,
+      "throughput_rec_s": 403499060.9,
+      "est_cpu_joules_per_1m": 0.09
+    },
+    {
+      "id": "freight_IsolationForest",
+      "domain": "freight",
+      "detector": "IsolationForest",
+      "pr_auc": 0.6279,
+      "pr_auc_ci95": [
+        0.565,
+        0.6853
+      ],
+      "f1": 0.5842,
+      "f1_ci95": [
+        0.5328,
+        0.6272
+      ],
+      "precision": 0.4971,
+      "recall": 0.7083,
+      "leakage_prevented_usd": 21679.45,
+      "leakage_missed_usd": 1996.95,
+      "review_cost_usd": 6156.0,
+      "net_economic_savings_usd": 15523.45,
+      "throughput_rec_s": 11971.9,
+      "est_cpu_joules_per_1m": 1237.4
+    },
+    {
+      "id": "freight_LocalOutlierFactor",
+      "domain": "freight",
+      "detector": "LocalOutlierFactor",
+      "pr_auc": 0.9994,
+      "pr_auc_ci95": [
+        0.9985,
+        0.9999
+      ],
+      "f1": 0.9677,
+      "f1_ci95": [
+        0.9496,
+        0.9832
+      ],
+      "precision": 1.0,
+      "recall": 0.9375,
+      "leakage_prevented_usd": 23499.26,
+      "leakage_missed_usd": 177.13,
+      "review_cost_usd": 4050.0,
+      "net_economic_savings_usd": 19449.26,
+      "throughput_rec_s": 58453.5,
+      "est_cpu_joules_per_1m": 256.59
+    },
+    {
+      "id": "invoices_ap_AxiorethPublicHybrid",
+      "domain": "invoices_ap",
+      "detector": "AxiorethPublicHybrid",
+      "pr_auc": 0.9968,
+      "pr_auc_ci95": [
+        0.9937,
+        0.9991
+      ],
+      "f1": 0.9756,
+      "f1_ci95": [
+        0.9596,
+        0.9883
+      ],
+      "precision": 0.9524,
+      "recall": 1.0,
+      "leakage_prevented_usd": 1284353.61,
+      "leakage_missed_usd": 0.0,
+      "review_cost_usd": 8820.0,
+      "net_economic_savings_usd": 1275533.61,
+      "throughput_rec_s": 2767110.6,
+      "est_cpu_joules_per_1m": 5.47
+    },
+    {
+      "id": "invoices_ap_NaiveRulesOnly",
+      "domain": "invoices_ap",
+      "detector": "NaiveRulesOnly",
+      "pr_auc": 0.8736,
+      "pr_auc_ci95": [
+        0.8335,
+        0.9087
+      ],
+      "f1": 0.9213,
+      "f1_ci95": [
+        0.8942,
+        0.9445
+      ],
+      "precision": 1.0,
+      "recall": 0.8542,
+      "leakage_prevented_usd": 1210485.17,
+      "leakage_missed_usd": 73868.44,
+      "review_cost_usd": 7175.0,
+      "net_economic_savings_usd": 1203310.17,
+      "throughput_rec_s": 437319896.6,
+      "est_cpu_joules_per_1m": 0.08
+    },
+    {
+      "id": "invoices_ap_IsolationForest",
+      "domain": "invoices_ap",
+      "detector": "IsolationForest",
+      "pr_auc": 0.8616,
+      "pr_auc_ci95": [
+        0.8274,
+        0.8933
+      ],
+      "f1": 0.6935,
+      "f1_ci95": [
+        0.652,
+        0.7297
+      ],
+      "precision": 0.5394,
+      "recall": 0.9708,
+      "leakage_prevented_usd": 1281427.89,
+      "leakage_missed_usd": 2925.72,
+      "review_cost_usd": 15120.0,
+      "net_economic_savings_usd": 1266307.89,
+      "throughput_rec_s": 13950.9,
+      "est_cpu_joules_per_1m": 1074.79
+    },
+    {
+      "id": "invoices_ap_LocalOutlierFactor",
+      "domain": "invoices_ap",
+      "detector": "LocalOutlierFactor",
+      "pr_auc": 1.0,
+      "pr_auc_ci95": [
+        1.0,
+        1.0
+      ],
+      "f1": 0.9938,
+      "f1_ci95": [
+        0.9856,
+        1.0
+      ],
+      "precision": 0.9877,
+      "recall": 1.0,
+      "leakage_prevented_usd": 1284353.61,
+      "leakage_missed_usd": 0.0,
+      "review_cost_usd": 8505.0,
+      "net_economic_savings_usd": 1275848.61,
+      "throughput_rec_s": 64164.5,
+      "est_cpu_joules_per_1m": 233.88
+    },
+    {
+      "id": "insurance_claims_AxiorethPublicHybrid",
+      "domain": "insurance_claims",
+      "detector": "AxiorethPublicHybrid",
+      "pr_auc": 0.9853,
+      "pr_auc_ci95": [
+        0.9735,
+        0.9942
+      ],
+      "f1": 0.9412,
+      "f1_ci95": [
+        0.9174,
+        0.9605
+      ],
+      "precision": 0.8889,
+      "recall": 1.0,
+      "leakage_prevented_usd": 2098454.71,
+      "leakage_missed_usd": 0.0,
+      "review_cost_usd": 25650.0,
+      "net_economic_savings_usd": 2072804.71,
+      "throughput_rec_s": 3141964.5,
+      "est_cpu_joules_per_1m": 4.82
+    },
+    {
+      "id": "insurance_claims_NaiveRulesOnly",
+      "domain": "insurance_claims",
+      "detector": "NaiveRulesOnly",
+      "pr_auc": 0.4222,
+      "pr_auc_ci95": [
+        0.3686,
+        0.4771
+      ],
+      "f1": 0.5,
+      "f1_ci95": [
+        0.4266,
+        0.5662
+      ],
+      "precision": 1.0,
+      "recall": 0.3333,
+      "leakage_prevented_usd": 535283.3,
+      "leakage_missed_usd": 1563171.42,
+      "review_cost_usd": 7600.0,
+      "net_economic_savings_usd": 527683.3,
+      "throughput_rec_s": 325849450.3,
+      "est_cpu_joules_per_1m": 0.1
+    },
+    {
+      "id": "insurance_claims_IsolationForest",
+      "domain": "insurance_claims",
+      "detector": "IsolationForest",
+      "pr_auc": 0.9405,
+      "pr_auc_ci95": [
+        0.9133,
+        0.9628
+      ],
+      "f1": 0.8939,
+      "f1_ci95": [
+        0.8664,
+        0.9196
+      ],
+      "precision": 0.8081,
+      "recall": 1.0,
+      "leakage_prevented_usd": 2098454.71,
+      "leakage_missed_usd": 0.0,
+      "review_cost_usd": 28215.0,
+      "net_economic_savings_usd": 2070239.71,
+      "throughput_rec_s": 11541.4,
+      "est_cpu_joules_per_1m": 1299.77
+    },
+    {
+      "id": "insurance_claims_LocalOutlierFactor",
+      "domain": "insurance_claims",
+      "detector": "LocalOutlierFactor",
+      "pr_auc": 0.9989,
+      "pr_auc_ci95": [
+        0.9971,
+        1.0
+      ],
+      "f1": 0.9938,
+      "f1_ci95": [
+        0.9845,
+        1.0
+      ],
+      "precision": 0.9877,
+      "recall": 1.0,
+      "leakage_prevented_usd": 2098454.71,
+      "leakage_missed_usd": 0.0,
+      "review_cost_usd": 23085.0,
+      "net_economic_savings_usd": 2075369.71,
+      "throughput_rec_s": 66176.4,
+      "est_cpu_joules_per_1m": 226.78
+    }
+  ],
+  "audit_receipt_merkle_root": "c4d3a439f418647be0fb251039a5ba1cd657180e404b2a381684bbdcf4b8d6ec",
+  "audit_receipt_pack_sha256": "8f6ccf9c16ab42ac5bb9d5e3993dfdfe1b5ab93775bbd44d67cba2d32d3c585b"
+}
